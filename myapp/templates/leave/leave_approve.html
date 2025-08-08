@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Approve/Reject Leave</h2>
+<p><strong>Employee:</strong> {{ object.employee.username }}</p>
+<p><strong>Reason:</strong> {{ object.reason }}</p>
+<form method="post">{% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Update Status</button>
+</form>
+<a href="{% url 'leave_list' %}">Back to list</a>
+{% endblock %}

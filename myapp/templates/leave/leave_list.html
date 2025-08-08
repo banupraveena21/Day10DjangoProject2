@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Leave Requests</h2>
+<a href="{% url 'leave_create' %}" class="btn btn-success">Request Leave</a>
+<table class="table mt-3">
+    <tr>
+        <th>ID</th><th>Employee</th><th>Reason</th><th>Status</th><th>Actions</th>
+    </tr>
+    {% for leave in object_list %}
+    <tr>
+        <td>{{ leave.id }}</td>
+        <td>{{ leave.employee.username }}</td>
+        <td>{{ leave.reason|truncatechars:50 }}</td>
+        <td>{{ leave.status }}</td>
+        <td>
+            <a href="{% url 'leave_detail' leave.id %}">View</a>
+            {% if user == leave.employee %}
+                | <a href="{% url 'leave_update' leave.id %}">Edit</a>
+                | <a href="{% url 'leave_delete' leave.id %}">Delete</a>
+            {% endif %}
+            {% if user.is_staff or user.is_superuser %}
+                | <a href="{% url 'leave_approve' leave.id %}">Approve/Reject</a>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

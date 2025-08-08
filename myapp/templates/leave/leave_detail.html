@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Leave Details</h2>
+<p><strong>Employee:</strong> {{ object.employee.username }}</p>
+<p><strong>Reason:</strong> {{ object.reason }}</p>
+<p><strong>Status:</strong> {{ object.status }}</p>
+<a href="{% url 'leave_list' %}">Back to list</a>
+{% endblock %}
